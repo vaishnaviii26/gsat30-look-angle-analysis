@@ -52,9 +52,8 @@ A Satellite Communications mini-project analyzing geostationary orbital mechanic
 ```text
 ├── gsat30_chennai.py        # Python script for orbital mechanics, look angles & validation
 ├── Chennai_GEO.script    # NASA GMAT 3D orbit propagation mission script
-├── screenshots/
-│   ├── Gpredict_Out.png
-│   ├── GMAT_Out1.png
-│   ├── GMAT_Out2.png
-│   └── Py_Out.png
+├── GMAT_Out1.jpeg
+├── GMAT_Out2.jpeg
+├── Gpredict_Out
+├── Py_Out
 └── README.md
