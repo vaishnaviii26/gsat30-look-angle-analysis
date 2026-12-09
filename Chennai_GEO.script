@@ -1,0 +1,214 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-12-06 21:38:03
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft GSAT30;
+GSAT30.DateFormat = TAIModJulian;
+GSAT30.Epoch = '21545';
+GSAT30.CoordinateSystem = EarthMJ2000Eq;
+GSAT30.DisplayStateType = Keplerian;
+GSAT30.SMA = 42164;
+GSAT30.ECC = 0.0001000000000001465;
+GSAT30.INC = 0.05000000000036243;
+GSAT30.RAAN = 0;
+GSAT30.AOP = 0;
+GSAT30.TA = 0.05000000000765173;
+GSAT30.DryMass = 850;
+GSAT30.Cd = 2.2;
+GSAT30.Cr = 1.8;
+GSAT30.DragArea = 15;
+GSAT30.SRPArea = 1;
+GSAT30.SPADDragScaleFactor = 1;
+GSAT30.SPADSRPScaleFactor = 1;
+GSAT30.AtmosDensityScaleFactor = 1;
+GSAT30.ExtendedMassPropertiesModel = 'None';
+GSAT30.NAIFId = -10000001;
+GSAT30.NAIFIdReferenceFrame = -9000001;
+GSAT30.OrbitColor = Red;
+GSAT30.TargetColor = Teal;
+GSAT30.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+GSAT30.CdSigma = 1e+70;
+GSAT30.CrSigma = 1e+70;
+GSAT30.Id = 'SatId';
+GSAT30.Attitude = CoordinateSystemFixed;
+GSAT30.SPADSRPInterpolationMethod = Bilinear;
+GSAT30.SPADSRPScaleFactorSigma = 1e+70;
+GSAT30.SPADDragInterpolationMethod = Bilinear;
+GSAT30.SPADDragScaleFactorSigma = 1e+70;
+GSAT30.AtmosDensityScaleFactorSigma = 1e+70;
+GSAT30.ModelFile = 'aura.3ds';
+GSAT30.ModelOffsetX = 0;
+GSAT30.ModelOffsetY = 0;
+GSAT30.ModelOffsetZ = 0;
+GSAT30.ModelRotationX = 0;
+GSAT30.ModelRotationY = 0;
+GSAT30.ModelRotationZ = 0;
+GSAT30.ModelScale = 1;
+GSAT30.AttitudeDisplayStateType = 'Quaternion';
+GSAT30.AttitudeRateDisplayStateType = 'AngularVelocity';
+GSAT30.AttitudeCoordinateSystem = EarthMJ2000Eq;
+GSAT30.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- GroundStations
+%----------------------------------------
+
+Create GroundStation Chennai_GS;
+Chennai_GS.OrbitColor = Thistle;
+Chennai_GS.TargetColor = DarkGray;
+Chennai_GS.CentralBody = Earth;
+Chennai_GS.StateType = Spherical;
+Chennai_GS.HorizonReference = Ellipsoid;
+Chennai_GS.Location1 = 13.0827;
+Chennai_GS.Location2 = 80.27070000000001;
+Chennai_GS.Location3 = 0.015;
+Chennai_GS.Id = 'StationId';
+Chennai_GS.IonosphereModel = 'None';
+Chennai_GS.TroposphereModel = 'None';
+Chennai_GS.DataSource = 'Constant';
+Chennai_GS.Temperature = 295.1;
+Chennai_GS.Pressure = 1013.5;
+Chennai_GS.Humidity = 55;
+Chennai_GS.MinimumElevationAngle = 7;
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel DefaultProp_ForceModel;
+DefaultProp_ForceModel.CentralBody = Earth;
+DefaultProp_ForceModel.PrimaryBodies = {Earth};
+DefaultProp_ForceModel.Drag = None;
+DefaultProp_ForceModel.SRP = Off;
+DefaultProp_ForceModel.RelativisticCorrection = Off;
+DefaultProp_ForceModel.ErrorControl = RSSStep;
+DefaultProp_ForceModel.GravityField.Earth.Degree = 4;
+DefaultProp_ForceModel.GravityField.Earth.Order = 4;
+DefaultProp_ForceModel.GravityField.Earth.StmLimit = 100;
+DefaultProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+DefaultProp_ForceModel.GravityField.Earth.TideModel = 'None';
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator DefaultProp;
+DefaultProp.FM = DefaultProp_ForceModel;
+DefaultProp.Type = RungeKutta89;
+DefaultProp.InitialStepSize = 60;
+DefaultProp.Accuracy = 9.999999999999999e-12;
+DefaultProp.MinStep = 0.001;
+DefaultProp.MaxStep = 2700;
+DefaultProp.MaxStepAttempts = 50;
+DefaultProp.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OpenFramesInterface DefaultOrbitView;
+DefaultOrbitView.SolverIterations = Current;
+DefaultOrbitView.UpperLeft = [ 0.06647058823529411 0.1452442159383033 ];
+DefaultOrbitView.Size = [ 0.2252941176470588 0.3110539845758355 ];
+DefaultOrbitView.RelativeZOrder = 96;
+DefaultOrbitView.Maximized = true;
+DefaultOrbitView.Add = {GSAT30, Earth};
+DefaultOrbitView.View = {DefaultOrbitView_View};
+DefaultOrbitView.CoordinateSystem = EarthMJ2000Eq;
+DefaultOrbitView.DrawObject = [ true true ];
+DefaultOrbitView.DrawTrajectory = [ true true ];
+DefaultOrbitView.DrawAxes = [ false false ];
+DefaultOrbitView.DrawXYPlane = [ false false ];
+DefaultOrbitView.DrawLabel = [ true true ];
+DefaultOrbitView.DrawUsePropLabel = [ false false ];
+DefaultOrbitView.DrawCenterPoint = [ true true ];
+DefaultOrbitView.DrawEndPoints = [ true true ];
+DefaultOrbitView.DrawVelocity = [ false false ];
+DefaultOrbitView.DrawGrid = [ false false ];
+DefaultOrbitView.DrawLineWidth = [ 2 2 ];
+DefaultOrbitView.DrawMarkerSize = [ 10 10 ];
+DefaultOrbitView.DrawFontSize = [ 20 20 ];
+DefaultOrbitView.Axes = On;
+DefaultOrbitView.AxesLength = 12756.2726;
+DefaultOrbitView.AxesLabels = On;
+DefaultOrbitView.FrameLabel = Off;
+DefaultOrbitView.XYPlane = On;
+DefaultOrbitView.EclipticPlane = Off;
+DefaultOrbitView.EnableStars = On;
+DefaultOrbitView.StarCatalog = 'inp_StarsHYGv3.txt';
+DefaultOrbitView.StarCount = 40000;
+DefaultOrbitView.MinStarMag = -2;
+DefaultOrbitView.MaxStarMag = 6;
+DefaultOrbitView.MinStarPixels = 1;
+DefaultOrbitView.MaxStarPixels = 10;
+DefaultOrbitView.MinStarDimRatio = 0.5;
+DefaultOrbitView.ShowPlot = true;
+DefaultOrbitView.ShowToolbar = true;
+DefaultOrbitView.SolverIterLastN = 0;
+DefaultOrbitView.ShowVR = false;
+DefaultOrbitView.PlaybackTimeScale = 3600;
+DefaultOrbitView.MultisampleAntiAliasing = On;
+DefaultOrbitView.MSAASamples = 2;
+DefaultOrbitView.DrawFontPosition = {'Top-Right', 'Top-Right'};
+
+Create GroundTrack DefaultGroundTrackPlot;
+DefaultGroundTrackPlot.SolverIterations = Current;
+DefaultGroundTrackPlot.UpperLeft = [ 0.002352941176470588 0 ];
+DefaultGroundTrackPlot.Size = [ 0.1888235294117647 0.2352185089974293 ];
+DefaultGroundTrackPlot.RelativeZOrder = 77;
+DefaultGroundTrackPlot.Maximized = false;
+DefaultGroundTrackPlot.CentralBody = Earth;
+DefaultGroundTrackPlot.Add = {GSAT30};
+DefaultGroundTrackPlot.DataCollectFrequency = 1;
+DefaultGroundTrackPlot.UpdatePlotFrequency = 50;
+DefaultGroundTrackPlot.NumPointsToRedraw = 0;
+DefaultGroundTrackPlot.MaxPlotPoints = 20000;
+DefaultGroundTrackPlot.ShowPlot = true;
+
+Create ReportFile ReportFile1;
+ReportFile1.SolverIterations = Current;
+ReportFile1.UpperLeft = [ 0 0 ];
+ReportFile1.Size = [ 0 0 ];
+ReportFile1.RelativeZOrder = 0;
+ReportFile1.Maximized = false;
+ReportFile1.Filename = 'ReportFile1.txt';
+ReportFile1.Precision = 16;
+ReportFile1.Add = {GSAT30.ElapsedSecs, GSAT30.Earth.Altitude, GSAT30.EarthMJ2000Eq.VMAG};
+ReportFile1.WriteHeaders = true;
+ReportFile1.LeftJustify = On;
+ReportFile1.ZeroFill = Off;
+ReportFile1.FixedWidth = true;
+ReportFile1.Delimiter = ' ';
+ReportFile1.ColumnWidth = 23;
+ReportFile1.WriteReport = true;
+ReportFile1.AppendToExistingFile = false;
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView DefaultOrbitView_View;
+DefaultOrbitView_View.ViewFrame = CoordinateSystem;
+DefaultOrbitView_View.ViewTrajectory = Off;
+DefaultOrbitView_View.InertialFrame = Off;
+DefaultOrbitView_View.SetDefaultLocation = On;
+DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
+DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
+DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = On;
+DefaultOrbitView_View.CurrentEye = [ -19368.24165972692 -2750.077019330359 22744.41231155841 ];
+DefaultOrbitView_View.CurrentCenter = [ 3.637978807091713e-12 -4.547473508864641e-13 0 ];
+DefaultOrbitView_View.CurrentUp = [ 0.6827866833999872 0.3753646999564488 0.6268202988083991 ];
+DefaultOrbitView_View.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+Propagate DefaultProp(GSAT30) {GSAT30.ElapsedSecs = 86164};
